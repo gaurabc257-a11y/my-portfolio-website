@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love</title>
+    <style>
+        /* Import a beautiful script font and a clean sans-serif font */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&display=swap');
+
+        /* Define color variables for easy customization */
+        :root {
+            --primary-color: #e53982; /* Deep Pink */
+            --secondary-color: #f7a9cf; /* Light Pink */
+            --text-color: #333;
+            --confetti-color: #fff;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color), #ff7e5f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow: /* Hide scrollbars from confetti */
+        }
+
+        .card {
+            /* Frosted Glass (Neumorphism) Effect */
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            animation: fadeIn 1.5s ease-out;
+            position: relative; /* Needed for text layering */
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            font-size: 3.5em; /* Larger font */
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            animation: pulse 3s infinite alternate;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin-bottom: 25px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* --- Image Styling --- */
+        .bday-image {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+            object-fit: cover; /* Ensures image fills the area nicely */
+        }
+
+
+        /* --- Animation Keyframes --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.03); }
+        }
+
+        /* --- Confetti Effect (CSS-only) --- */
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--confetti-color);
+            opacity: 0.8;
+            pointer-events: none;
+            border-radius: 50%;
+            animation: confetti-fall 8s linear infinite;
+        }
+
+        /* Adjust colors and positions for variety */
+        .confetti-piece:nth-child(even) {
+            background: var(--secondary-color);
+            width: 10px;
+            height: 10px;
+        }
+        .confetti-piece:nth-child(3n) {
+            background: #ffe552;
+            width: 6px;
+            height: 6px;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0.9; }
+        }
+
+        /* Create 20 confetti pieces with random start positions */
+        .confetti-piece:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .confetti-piece:nth-child(2) { left: 5%; animation-delay: 1.5s; }
+        .confetti-piece:nth-child(3) { left: 20%; animation-delay: 3s; }
+        .confetti-piece:nth-child(4) { left: 35%; animation-delay: 0.5s; }
+        .confetti-piece:nth-child(5) { left: 45%; animation-delay: 2s; }
+        .confetti-piece:nth-child(6) { left: 60%; animation-delay: 4s; }
+        .confetti-piece:nth-child(7) { left: 75%; animation-delay: 1s; }
+        .confetti-piece:nth-child(8) { left: 85%; animation-delay: 2.5s; }
+        .confetti-piece:nth-child(9) { left: 95%; animation-delay: 4.5s; }
+        .confetti-piece:nth-child(10) { left: 50%; animation-delay: 1.2s; }
+        .confetti-piece:nth-child(11) { left: 15%; animation-delay: 3.5s; }
+        .confetti-piece:nth-child(12) { left: 25%; animation-delay: 0.8s; }
+        .confetti-piece:nth-child(13) { left: 80%; animation-delay: 4.8s; }
+        .confetti-piece:nth-child(14) { left: 70%; animation-delay: 1.8s; }
+        .confetti-piece:nth-child(15) { left: 30%; animation-delay: 5s; }
+        .confetti-piece:nth-child(16) { left: 55%; animation-delay: 0.3s; }
+        .confetti-piece:nth-child(17) { left: 40%; animation-delay: 2.2s; }
+        .confetti-piece:nth-child(18) { left: 90%; animation-delay: 4.2s; }
+        .confetti-piece:nth-child(19) { left: 5%; animation-delay: 1.7s; }
+        .confetti-piece:nth-child(20) { left: 65%; animation-delay: 3.2s; }
+
+    </style>
+</head>
+<body>
+    
+    <audio id="bday-music" src="happy_bday.mp3" loop autoplay></audio>
+
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    <div class="confetti-piece"></div>
+    
+    <div class="card">
+        <h1> Happy Birthday My Love </h1>
+        
+        <img src="my-photo.jpg.jpg" alt="A cherished photo" class="bday-image">
+
+        <p>
+            You make my world brighter just by being in it.
+            Today is your special day and I just want you to know
+            how grateful I am to have you in my life.
+            I hope this year brings you all the love and happiness you deserve.
+        </p>
+        <p class="footer">With all my love,<br>Your Babe </p>
+    </div>
+
+    <script>
+        function playMusic() {
+            var music = document.getElementById("bday-music");
+            
+            // Attempt to play the audio
+            var promise = music.play();
+
+            if (promise !== undefined) {
+                promise.catch(error => {
+                    // Autoplay was prevented by the browser. 
+                    console.log("Autoplay blocked. User interaction needed.");
+                    // You would typically show a 'Play Music' button here.
+                });
+            }
+        }
+        
+        // Attempt to play music when the page loads
+        window.onload = playMusic;
+    </script>
+</body>
+</html>
